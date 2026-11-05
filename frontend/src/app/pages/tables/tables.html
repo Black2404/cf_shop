@@ -1,0 +1,23 @@
+<div class="tables-container">
+  <div class="tables-header">
+    <button (click)="backToStaff()" type="button" class="btn-back">
+      ← Quay lại
+    </button>
+    <h2>🍽️ Sơ Đồ Chọn Bàn (Dine In)</h2>
+  </div>
+
+  <div class="tables-grid">
+    @for (table of tablesList; track table.id) {
+      <div 
+        class="table-card" 
+        [class.occupied]="table.status === 'occupied'"
+        (click)="selectTable(table)">
+        <div class="table-icon">🪑</div>
+        <div class="table-name">{{ table.name }}</div>
+        <span class="table-status">
+          {{ table.status === 'available' ? 'Trống' : 'Có khách' }}
+        </span>
+      </div>
+    }
+  </div>
+</div>

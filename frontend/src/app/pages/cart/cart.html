@@ -1,0 +1,106 @@
+<div class="cart-container">
+  <div class="cart-header">
+    <button (click)="backToProducts()" type="button" class="btn-back">
+      ← Chọn thêm món
+    </button>
+    <h2>☕ Giỏ Hàng Takeaway</h2>
+  </div>
+
+  @if (cartList && cartList.length > 0) {
+    <div class="table-responsive">
+      <table class="cart-table">
+        <thead>
+          <tr>
+            <th>Tên món</th>
+            <th>Đơn giá</th>
+            <th>Số lượng</th>
+            <th>Thành tiền</th>
+            <th class="text-center">Thao tác</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of cartList; track item.id) {
+            <tr>
+              <td class="item-name">{{ item.name }}</td>
+              <td>{{ item.price | number }} VNĐ</td>
+              <td>
+                <div class="quantity-control">
+                  <button (click)="decreaseQuantity(item.id)" type="button" class="btn-qty">-</button>
+                  <span class="qty-value">{{ item.quantity }}</span>
+                  <button (click)="increaseQuantity(item.id)" type="button" class="btn-qty">+</button>
+                </div>
+              </td>
+              <td class="item-total">{{ item.price * item.quantity | number }} VNĐ</td>
+              <td class="text-center">
+                <button (click)="deleteItem(item.id)" type="button" class="btn-delete">
+                  🗑️ Xóa
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <div class="cart-footer">
+      <div class="total-section">
+        <span>Tổng cộng:</span>
+        <strong class="total-price">{{ totalPrice | number }} VNĐ</strong>
+      </div>
+      <button (click)="checkout()" type="button" class="btn-checkout">
+        ✅ Thanh toán & Xuất hóa đơn
+      </button>
+    </div>
+  } 
+  @else {
+    <div class="empty-cart">
+      <div class="empty-icon">🛒</div>
+      <h3>Giỏ hàng đang trống</h3>
+      <p>Bạn chưa thêm món nào vào giỏ hàng Takeaway.</p>
+      <button (click)="backToProducts()" type="button" class="btn-primary">
+        Quay lại thực đơn
+      </button>
+    </div>
+  }
+</div>
+
+@if (showInvoiceModal && invoiceData) {
+  <div class="modal-overlay">
+    <div class="invoice-card">
+      <div class="invoice-header">
+        <h3>☕ COFFEE SHOP TAKEAWAY</h3>
+        <p class="invoice-title">HÓA ĐƠN THANH TOÁN</p>
+        <p class="invoice-meta">Mã HĐ: <strong>{{ invoiceData.orderId }}</strong></p>
+        <p class="invoice-meta">Thời gian: {{ invoiceData.createdAt | date:'dd/MM/yyyy HH:mm' }}</p>
+      </div>
+
+      <div class="invoice-body">
+        <div class="invoice-item header">
+          <span>Tên món</span>
+          <span>SL</span>
+          <span>T.Tiền</span>
+        </div>
+        @for (item of invoiceData.items; track item.id) {
+          <div class="invoice-item">
+            <span>{{ item.name }}</span>
+            <span>x{{ item.quantity }}</span>
+            <span>{{ item.price * item.quantity | number }}đ</span>
+          </div>
+        }
+      </div>
+
+      <div class="invoice-divider"></div>
+
+      <div class="invoice-total">
+        <span>TỔNG CỘNG:</span>
+        <strong>{{ invoiceData.total | number }} VNĐ</strong>
+      </div>
+
+      <div class="invoice-actions">
+        <button (click)="finishOrder()" type="button" class="btn-finish">
+          ✔ Hoàn tất & Đóng giỏ hàng
+        </button>
+      </div>
+    </div>
+  </div>
+}

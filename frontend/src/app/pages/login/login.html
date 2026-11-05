@@ -1,11 +1,37 @@
-<form (ngSubmit)="onSubmit()">
-    <div>
-        <label>tên đăng nhập</label>
-        <input [(ngModel)]="loginData.username" name="name" required>
-        <label>mật khẩu</label>
-        <input [(ngModel)]="loginData.password" name="password" type="password" required>
-        <button (click)="onSubmit()" type="submit">Đăng nhập</button>
+<div class="login-wrapper">
+  <div class="login-card">
+    <div class="login-header">
+      <div class="logo-icon">☕</div>
+      <h2>Đăng Nhập</h2>
+      <p>Hệ thống Quản lý Coffee Shop</p>
     </div>
-    <div>
-    </div>
-</form>
+
+    <form (ngSubmit)="onSubmit()" class="login-form">
+      <div class="form-group">
+        <label for="username">Tên đăng nhập</label>
+        <input 
+          id="username"
+          type="text" 
+          [(ngModel)]="loginData.username" 
+          name="username" 
+          placeholder="Nhập tên đăng nhập..."
+          required 
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Mật khẩu</label>
+        <input 
+          id="password"
+          type="password" 
+          [(ngModel)]="loginData.password" 
+          name="password" 
+          placeholder="Nhập mật khẩu..."
+          required 
+        />
+      </div>
+
+      <button type="submit" class="btn-login">Đăng nhập</button>
+    </form>
+  </div>
+</div>

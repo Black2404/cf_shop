@@ -1,9 +1,43 @@
-
-@for (item of productsList; track item.id) {
-  <div>
-    <p>name: {{ item.name }}</p>
-    <p>price: {{ item.price }}</p>
-    <p>image: {{ item.image }}</p>
-    <hr />
+<div class="products-container">
+  <!-- Thanh Header chứa tiêu đề & Nút Xem giỏ hàng -->
+  <div class="products-header">
+    <h2>☕ Thực Đơn Cà Phê</h2>
+    <button (click)="goToCart()" type="button" class="btn-cart">
+      🛒 Xem Giỏ Hàng <span class="cart-badge">{{ cartList.length }}</span>
+    </button>
   </div>
-}
+
+  <!-- Danh sách sản phẩm dạng Grid Card -->
+  @if (productsList && productsList.length > 0) {
+    <div class="product-grid">
+      @for (item of productsList; track item.id) {
+        <div class="product-card">
+          <!-- Hiển thị ảnh sản phẩm -->
+          <div class="product-image">
+            <img [src]="'assets/images/' + item.image" [alt]="item.name" onerror="this.src='https://via.placeholder.com/150?text=Coffee'" />
+          </div>
+
+          <!-- Thông tin món -->
+          <div class="product-info">
+            <h3 class="product-name">{{ item.name }}</h3>
+            <p class="product-price">{{ item.price | number }} VNĐ</p>
+          </div>
+
+          <!-- Nhóm nút hành động -->
+          <div class="product-actions">
+            <button (click)="onsubmit2(item)" type="button" class="btn-add-cart">
+              + Thêm Vào Giỏ
+            </button>
+            <button (click)="viewDetail(item.id)" type="button" class="btn-detail">
+              Chi Tiết
+            </button>
+          </div>
+        </div>
+      }
+    </div>
+  } @else {
+    <div class="loading-state">
+      <p>Đang tải danh sách món ăn...</p>
+    </div>
+  }
+</div>

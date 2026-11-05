@@ -17,7 +17,6 @@ export class productService {
       'Content-Type': 'application/json'
     });
 
-    // Chỉ lấy token từ localStorage khi chạy trên trình duyệt (tránh lỗi SSR)
     if (isPlatformBrowser(this.platformId)) {
       const token = localStorage.getItem('token');
       if (token) {

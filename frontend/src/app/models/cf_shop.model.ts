@@ -85,3 +85,10 @@ export interface productDelete{
 export interface productDeleteResponse{
     message: string;
 }
+
+export interface Cart {
+    id: string;
+    name: string;
+    price: number;
+    quantity: number;
+}

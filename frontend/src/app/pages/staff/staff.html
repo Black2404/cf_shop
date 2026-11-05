@@ -1,8 +1,25 @@
-<div>
-    <h1> Coffee shop</h1>
-</div>
+<div class="staff-container">
+  <div class="staff-card">
+    <div class="staff-header">
+      <div class="logo-icon">☕</div>
+      <h2>Coffee Shop</h2>
+      <p>Vui lòng chọn hình thức phục vụ</p>
+    </div>
 
-<div>
-     <button (click)="onsubmit1()", type="submit">take away</button>
-     <button  type="submit">dine in</button>
+    <div class="service-options">
+      <!-- Nút Take Away -->
+      <button (click)="onsubmit1()" type="button" class="btn-service takeaway">
+        <span class="icon">🛍️</span>
+        <span class="title">Take Away</span>
+        <span class="desc">Mang đi</span>
+      </button>
+
+      <!-- Nút Dine In -->
+      <button (click)="onsubmit2()" type="button" class="btn-service dinein">
+        <span class="icon">🍽️</span>
+        <span class="title">Dine In</span>
+        <span class="desc">Tại bàn</span>
+      </button>
+    </div>
+  </div>
 </div>

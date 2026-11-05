@@ -1,0 +1,44 @@
+<div class="detail-container">
+  <!-- Nút Quay Lại -->
+  <div class="detail-header">
+    <button routerLink="/product" type="button" class="btn-back">
+      ← Quay lại thực đơn
+    </button>
+  </div>
+
+  @if (product) {
+    <div class="detail-card">
+      <div class="detail-image">
+        <img 
+          [src]="'assets/images/' + product.image" 
+          [alt]="product.name" 
+          onerror="this.src='https://via.placeholder.com/280?text=Coffee'" 
+        />
+      </div>
+
+      <!-- Thông tin chi tiết -->
+      <div class="detail-info">
+        <span class="category-badge">{{ product.category || 'Cà phê' }}</span>
+        <h2 class="product-title">{{ product.name }}</h2>
+        <p class="product-price">{{ product.price | number }} VNĐ</p>
+        
+        <div class="status-box">
+          <strong>Trạng thái: </strong>
+          @if (product.is_available) {
+            <span class="status-available">Đang phục vụ</span>
+          } @else {
+            <span class="status-unavailable">Tạm hết hàng</span>
+          }
+        </div>
+
+        <p class="product-desc">
+          Món uống đậm vị, được chuẩn bị từ nguồn nguyên liệu tươi ngon nhất dành riêng cho thực đơn Takeaway.
+        </p>
+      </div>
+    </div>
+  } @else {
+    <div class="loading-box">
+      <p>Đang tải thông tin chi tiết sản phẩm...</p>
+    </div>
+  }
+</div>
