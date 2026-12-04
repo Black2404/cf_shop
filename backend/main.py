@@ -14,10 +14,16 @@ app = FastAPI(title="Cafe Shop API")
 # Configure CORS to allow the Frontend to call the API
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:4200", "http://127.0.0.1:4200",],  # Allow all websites to access the API
-    allow_credentials=True, # Allow sending cookies or authentication information
-    allow_methods=["*"], # Allow sending all HTTP methods (GET, POST, PUT, DELETE)
-    allow_headers=["*"], # Allow sending all Headers
+    allow_origins=[
+        "http://localhost:4200",
+        "http://127.0.0.1:4200",
+        "https://cf-shop-rjhry1ld4-toan-ho.vercel.app",
+        "https://cf-shop-bjb6ez559-toan-ho.vercel.app",
+    ],
+    allow_origin_regex=r"https://.*\.vercel\.app",
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 app.include_router(auth_router)
