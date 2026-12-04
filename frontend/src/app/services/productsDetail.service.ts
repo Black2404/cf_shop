@@ -10,7 +10,7 @@ import { productDetailResponse } from '../models/cf_shop.model';
 export class productsDetail {
   private http = inject(HttpClient);
   private platformId = inject(PLATFORM_ID);
-  private apiUrl = 'http://127.0.0.1:8000/products';
+  private apiUrl = 'https://cf-shop-zczw.onrender.com/products';
 
   getProductId(id: string): Observable<productDetailResponse> {
     let headers = new HttpHeaders({
